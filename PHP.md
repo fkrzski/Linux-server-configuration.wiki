@@ -1,37 +1,37 @@
 # Installation
 
-### 1. Update and upgrade `apt` package manager
+#### 1. Update and upgrade `apt` package manager
 ```shell
 sudo apt update && sudo apt upgrade -y
 ```
 
-### 2. Install required packages
+#### 2. Install required packages
 ```shell
 sudo apt install -y lsb-release ca-certificates apt-transport-https software-properties-common gnupg2
 ```
 
-### 3. Add Ondrej Surý repository to sources list to be able to download and install PHP 8.*
+#### 3. Add Ondrej Surý repository to sources list to be able to download and install PHP 8.*
 ```shell
 echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/sury-php.list
 ```
 
-### 4. Sign GPG (apt-key) key
+#### 4. Sign GPG (apt-key) key
 ```shell
 wget -qO - https://packages.sury.org/php/apt.gpg | sudo apt-key add -
 ```
 
-### 5. Update `apt` package manager
+#### 5. Update `apt` package manager
 ```shell
 sudo apt update
 ```
 
-### 6. Install PHP
+#### 6. Install PHP
 You can replace with any other version of PHP, for example `php5.6`
 ```shell
 sudo apt install php8.1 -y 
 ```
 
-### 7. Check installation
+#### 7. Check installation
 ```shell
 php --version
 ```
@@ -49,17 +49,17 @@ sudo systemctl restart apache2
 
 In `nano` you can go to specific line using CTRL + SHIFT + - , typing line number and pressing ENTER
 
-### Bigger POST upload size
+#### Bigger POST upload size
 ```shell
 post_max_size = 16M # Line 698
 ```
 
-### Bigger file upload size
+#### Bigger file upload size
 ```shell
 upload_max_filesize = 16M # Line 850
 ```
 
-### More memory limit
+#### More memory limit
 ```shell
 memory_limit = 256M # Line 430
 ```
