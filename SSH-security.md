@@ -28,7 +28,7 @@ sudo nano /etc/ssh/sshd_config
 
 After any changes you need to restart your SSH service
 ```shell
-sudo sustemctl ssh restart
+sudo systemctl restart ssh
 ```
 
 #### Disable password login
