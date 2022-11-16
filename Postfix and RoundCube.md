@@ -5,9 +5,31 @@
 sudo apt update && sudo apt upgrade -y
 ```
 
-#### 2. Install required packages
+#### 2. Install and enable required packages and extensions
+#### &nbsp;&nbsp;&nbsp;&nbsp; 1. Install required packages
 ```shell
-sudo apt install lsb-release apt-transport-https ca-certificates -y
+sudo apt install lsb-release apt-transport-https ca-certificates php8.1-imagick php8.1-intl php8.1-ldap -y
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 2. Open ***php.ini*** file
+```shell
+sudo nano /etc/php/8.1/apache2/php.ini
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 3. Uncomment below lines
+```shell
+extension=intl # Line 925 
+extension=ldap # Line 927
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 4. Add following line at the end of `Dynamic extensions` section
+```shell
+extension=imagick # Line 956
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 4. Set your timezone in `Date` section
+```shell
+date.timezone = Europe/Warsaw # Line 969
 ```
 
 #### 3. Install Postfix mail server
@@ -135,3 +157,5 @@ sudo a2ensite roundcube.conf
 sudo systemctl reload apache2
 ```
 
+
+# Installing 
