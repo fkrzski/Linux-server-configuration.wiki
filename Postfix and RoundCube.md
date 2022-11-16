@@ -56,7 +56,7 @@ sudo systemctl restart dovecot
 
 #### 7. Go to main Apache2 directory
 ```shell
-cd /var/www/html
+cd /var/www/html/
 ```
 
 #### 8. Download RoundCube archive
@@ -69,18 +69,18 @@ sudo wget https://github.com/roundcube/roundcubemail/releases/download/1.5.3/rou
 
 #### 9. Extract archive
 ```shell
-sudo tar -xvf roundcubemail-1.5.3-complete.tar.gz
+sudo tar -xvf /var/www/html/roundcubemail-1.5.3-complete.tar.gz
 ```
 
 #### 10. Change name of your directory with roundcube
 ```shell
-sudo mv roundcubemail-1.5.3 roundcubemail
+sudo mv /var/www/html/roundcubemail-1.5.3 /var/www/html/roundcubemail
 ```
 
 #### 11. Change owner and permissions to RoundCube directory
 ```shell
-sudo chown -R www-data:www-data roundcubemail/
-sudo chmod 755 -R roundcubemail/
+sudo chown -R www-data:www-data /var/www/html/roundcubemail/
+sudo chmod 755 -R /var/www/html/roundcubemail/
 ```
 
 #### 12. Prepare database for RoundCube
@@ -116,7 +116,7 @@ quit;
 
 #### &nbsp;&nbsp;&nbsp;&nbsp; 7. Import data from RoundCube initial SQL file
 ```shell
-sudo mysql -u root -p roundcube < roundcubemail/SQL/mysql.initial.sql
+sudo mysql -u root -p roundcube < /var/www/html/roundcubemail/SQL/mysql.initial.sql
 ```
 
 #### 13. Create Apache2 Virtual Host for RoundCube
@@ -158,4 +158,47 @@ sudo systemctl reload apache2
 ```
 
 
-# Installing 
+# Configuration
+#### 1. Enter RoundCube installer page
+Go to page http://your-server.domain/roundcube/installer <br>
+
+You should see something like this
+![img.png](img.png)
+
+#### 2. Press `NEXT` button on bottom section of page
+![img_1.png](img_1.png)
+
+#### 3. Set up config file
+In database section type your credentials to `roundcube` database
+![img_2.png](img_2.png)
+
+In SMTP section set up SMTP port to 25
+![img_5.png](img_5.png)
+
+Select useful extensions
+
+
+#### 4. Click `CREATE CONFIG` button on bottom section of page
+![img_3.png](img_3.png)
+
+You should see this notification on the top
+![img_4.png](img_4.png)
+
+#### 5. Press `CONTINUE` button and test this 2 sections
+![img_6.png](img_6.png)
+If you see only `OK` after tests you can go forward
+
+#### 6. Remove installer directory from RoundCube 
+```shell
+sudo rm -rf /var/www/html/roundcube/installer
+```
+
+#### 7. Go to the RoundCube main page 
+Enter link http://your-server.domain/roundcube <br>
+
+You should see login page
+![img_7.png](img_7.png)
+
+#### 8. Login and start using RoundCube!
+If you passed tests from installer you should have test messages in your inbox
+![img_8.png](img_8.png)
