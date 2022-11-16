@@ -1,0 +1,137 @@
+# Installation
+
+#### 1. Update and upgrade `apt` package manager
+```shell
+sudo apt update && sudo apt upgrade -y
+```
+
+#### 2. Install required packages
+```shell
+sudo apt install lsb-release apt-transport-https ca-certificates -y
+```
+
+#### 3. Install Postfix mail server
+```shell
+sudo apt-get install postfix
+```
+During installation, you need to select Postfix type (To finish guide select "Internet Site") and type your server domain (For example: domain.com).
+
+#### 4. Verify installation and check that Postfix is running
+```shell
+sudo postconf mail_version
+sudo systemctl status postfix
+```
+
+#### 5. Install Dovecot IMAP and POP3 server
+```shell
+sudo apt-get install dovecot-imapd dovecot-pop3d -y
+```
+
+#### 6. Restart Dovecot server
+```shell
+sudo systemctl restart dovecot
+```
+
+#### 7. Go to main Apache2 directory
+```shell
+cd /var/www/html
+```
+
+#### 8. Download RoundCube archive
+I am installing RC 1.5.3, but you can select RoundCube version [here](https://roundcube.net/download/).<br>
+Remember to download ONLY COMPLETE versions
+
+```shell
+sudo wget https://github.com/roundcube/roundcubemail/releases/download/1.5.3/roundcubemail-1.5.3-complete.tar.gz
+```
+
+#### 9. Extract archive
+```shell
+sudo tar -xvf roundcubemail-1.5.3-complete.tar.gz
+```
+
+#### 10. Change name of your directory with roundcube
+```shell
+sudo mv roundcubemail-1.5.3 roundcubemail
+```
+
+#### 11. Change owner and permissions to RoundCube directory
+```shell
+sudo chown -R www-data:www-data roundcubemail/
+sudo chmod 755 -R roundcubemail/
+```
+
+#### 12. Prepare database for RoundCube
+#### &nbsp;&nbsp;&nbsp;&nbsp; 1. Enter to MySQL
+```shell
+sudo mysql -u root -p
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 2. Create database for RoundCube
+```mysql
+CREATE DATABASE roundcube DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 3. Create RoundCube user
+```mysql
+CREATE USER roundcube@localhost IDENTIFIED BY 'password';
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 4. Grant privileges to created user for created database
+```mysql
+GRANT ALL PRIVILEGES ON roundcube.* TO roundcube@localhost;
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 5. Refresh privileges granted to users
+```mysql
+flush privileges;
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 6. Exit from MySQL
+```shell
+quit;
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 7. Import data from RoundCube initial SQL file
+```shell
+sudo mysql -u root -p roundcube < roundcubemail/SQL/mysql.initial.sql
+```
+
+#### 13. Create Apache2 Virtual Host for RoundCube
+```shell
+sudo nano /etc/apache2/sites-available/roundcube.conf 
+```
+
+And paste below code 
+```shell
+<VirtualHost *:80>
+    ServerName localhost
+    DocumentRoot /var/www/html/roundcubemail/
+    
+    ErrorLog ${APACHE_LOG_DIR}/roundcube_error.log
+    CustomLog ${APACHE_LOG_DIR}/roundcube_access.log combined
+    
+    <Directory />
+        Options FollowSymLinks
+        AllowOverride All
+    </Directory>
+    
+    <Directory /var/www/html/roundcubemail/>
+        Options FollowSymLinks MultiViews
+        AllowOverride All
+        Order allow,deny
+        allow from all
+    </Directory>
+</VirtualHost>
+```
+
+#### 14. Enable created Virtual Host
+```shell
+sudo a2ensite roundcube.conf
+```
+
+#### 15. Reload Apache2 service to see effects
+```shell
+sudo systemctl reload apache2
+```
+
