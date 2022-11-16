@@ -60,21 +60,21 @@ cd /var/www/html/
 ```
 
 #### 8. Download RoundCube archive
-I am installing RC 1.5.3, but you can select RoundCube version [here](https://roundcube.net/download/).<br>
+I am installing RC 1.6.0, but you can select RoundCube version [here](https://roundcube.net/download/).<br>
 Remember to download ONLY COMPLETE versions
 
 ```shell
-sudo wget https://github.com/roundcube/roundcubemail/releases/download/1.5.3/roundcubemail-1.5.3-complete.tar.gz
+sudo wget https://github.com/roundcube/roundcubemail/releases/download/1.6.0/roundcubemail-1.6.0-complete.tar.gz
 ```
 
 #### 9. Extract archive
 ```shell
-sudo tar -xvf /var/www/html/roundcubemail-1.5.3-complete.tar.gz
+sudo tar -xvf /var/www/html/roundcubemail-1.6.0-complete.tar.gz
 ```
 
 #### 10. Change name of your directory with roundcube
 ```shell
-sudo mv /var/www/html/roundcubemail-1.5.3 /var/www/html/roundcubemail
+sudo mv /var/www/html/roundcubemail-1.6.0 /var/www/html/roundcubemail
 ```
 
 #### 11. Change owner and permissions to RoundCube directory
@@ -173,16 +173,31 @@ In database section type your credentials to `roundcube` database
 ![img_2.png](img_2.png)
 
 In SMTP section set up SMTP port to 25
-![img_5.png](img_5.png)
+![img_9.png](img_9.png)
 
 Select useful extensions
-
+- Archive
+- Emoticons
+- Enigma
+- Filesystem_attachments
+- Hide_blockquote
+- Markasjunk
+- Newmail_notifier
 
 #### 4. Click `CREATE CONFIG` button on bottom section of page
 ![img_3.png](img_3.png)
 
 You should see this notification on the top
 ![img_4.png](img_4.png)
+
+But if you see PHP file content, you should do this steps:
+#### &nbsp;&nbsp;&nbsp; 1. Create config file for roundcube
+```shell
+sudo nano /var/www/html/roundcube/config/config.inc.php
+```
+
+#### &nbsp;&nbsp;&nbsp;&nbsp; 2. Paste content from RoundCube installer to this file
+![img_10.png](img_10.png)
 
 #### 5. Press `CONTINUE` button and test this 2 sections
 ![img_6.png](img_6.png)
@@ -193,12 +208,37 @@ If you see only `OK` after tests you can go forward
 sudo rm -rf /var/www/html/roundcube/installer
 ```
 
-#### 7. Go to the RoundCube main page 
+#### 7. Set up defaults for sending mails from localhost and allow to log to SMTP with no password
+#### &nbsp;&nbsp;&nbsp; 1. Open default RoundCube config file 
+```shell
+sudo nano /var/www/html/roundcube/config/defaults.inc.php
+```
+
+#### &nbsp;&nbsp;&nbsp; 2. Change following variables
+```php
+$config['smtp_host'] = 'localhost:25'; # Line 272
+$config['smtp_user'] = ''; # Line 276
+$config['smtp_pass'] = ''; # Line 280
+```
+Save and exit.
+
+#### &nbsp;&nbsp;&nbsp; 3. Open Postfix main configuration file
+```shell
+sudo nano /etc/postfix/main.cf
+```
+
+#### &nbsp;&nbsp;&nbsp; 4. Tell Postfix to trust localhost
+In second line add following expression
+```shell
+mynetworks_style = host
+```
+
+#### 8. Go to the RoundCube main page 
 Enter link http://your-server.domain/roundcube <br>
 
 You should see login page
 ![img_7.png](img_7.png)
 
-#### 8. Login and start using RoundCube!
+#### 9. Login and start using RoundCube!
 If you passed tests from installer you should have test messages in your inbox
 ![img_8.png](img_8.png)
